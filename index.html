@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flor d'or | Buquês de flores que emocionam</title>
+<meta name="description" content="Buquês de rosas, girassóis, ursinhos e chocolates feitos à mão pela Suelen. Escolha o seu e peça pelo WhatsApp. Flor d'or, presentes que emocionam.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cassandrasilva.github.io/flordor/">
+<meta property="og:title" content="Flor d'or | Presentes que emocionam">
+<meta property="og:description" content="Buquês de rosas e girassóis feitos à mão. Escolha o seu e peça pelo WhatsApp!">
+<meta property="og:image" content="https://cassandrasilva.github.io/flordor/img/encanto-de-amor.jpg">
+<meta name="theme-color" content="#2b1d14">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#b8894a; --gold-2:#d9b77a; --gold-soft:#f3e7d3;
+  --wine:#8e1b2c; --wine-2:#6f1221;
+  --ink:#2b1d14; --text:#4a3b31; --muted:#8a7a6d;
+  --cream:#fbf6ef; --white:#fff; --line:#eadfcf;
+  --wa:#25d366; --radius:18px; --shadow:0 12px 34px rgba(60,35,15,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--text);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1180px,92%);margin:auto}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;color:var(--ink);line-height:1.1;font-weight:600}
+.eyebrow{display:inline-block;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px}
+.section{padding:84px 0}
+.section-head{text-align:center;max-width:640px;margin:0 auto 44px}
+.section-head h2{font-size:clamp(2rem,4.4vw,3rem)}
+.section-head p{color:var(--muted);margin-top:12px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:600;font-size:.95rem;transition:.25s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 10px 24px rgba(37,211,102,.32)}
+.btn-wa:hover{transform:translateY(-2px);background:#1eba58}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#fff;box-shadow:0 10px 24px rgba(184,137,74,.35)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-outline{border:1.5px solid var(--gold);color:var(--ink)}
+.btn-outline:hover{background:var(--gold);color:#fff}
+
+/* topo */
+.topbar{background:var(--ink);color:var(--gold-soft);font-size:.8rem;text-align:center;padding:8px 12px;letter-spacing:.03em}
+header{position:sticky;top:0;z-index:40;background:rgba(251,246,239,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.brand b{font-family:"Cormorant Garamond",serif;font-size:1.75rem;color:var(--ink);font-weight:700;line-height:1}
+.brand small{display:block;font-size:.58rem;letter-spacing:.24em;color:var(--gold);text-transform:uppercase;margin-top:3px}
+.menu{display:flex;gap:28px;font-size:.92rem;font-weight:500}
+.menu a:hover{color:var(--gold)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.cart-btn{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--white);border:1px solid var(--line)}
+.cart-btn svg{width:22px;height:22px}
+.cart-count{position:absolute;top:-4px;right:-4px;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:var(--wine);color:#fff;font-size:.72rem;font-weight:600;display:grid;place-items:center;transform:scale(0);transition:.25s}
+.cart-count.show{transform:scale(1)}
+.burger{display:none;width:46px;height:46px;border-radius:50%;place-items:center;border:1px solid var(--line);background:var(--white)}
+.burger svg{width:22px;height:22px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 70px;background:radial-gradient(circle at 85% 20%,#f6e3c7 0,transparent 45%),radial-gradient(circle at 0% 90%,#f7dfe0 0,transparent 40%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:600}
+.hero h1 em{color:var(--wine);font-style:italic}
+.hero p.lead{font-size:1.08rem;margin:20px 0 30px;max-width:520px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hero-perks{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:.88rem;color:var(--muted)}
+.hero-perks span{display:flex;align-items:center;gap:7px}
+.hero-perks svg{width:18px;height:18px;color:var(--gold)}
+.hero-photos{position:relative;height:560px}
+.hero-photos figure{position:absolute;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);border:6px solid #fff}
+.hero-photos img{width:100%;height:100%;object-fit:cover}
+.hp1{width:62%;height:82%;right:0;top:0}
+.hp2{width:46%;height:58%;left:0;bottom:0;transform:rotate(-4deg)}
+.hero-tag{position:absolute;left:8%;top:10%;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);font-size:.82rem;z-index:2}
+.hero-tag b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--wine);line-height:1}
+
+/* ocasiões */
+.occasions{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.occ{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;text-align:center;transition:.25s}
+.occ:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--gold-2)}
+.occ .ico{font-size:1.9rem}
+.occ h3{font-size:1.4rem;margin:8px 0 4px}
+.occ p{font-size:.86rem;color:var(--muted)}
+
+/* catálogo */
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:38px}
+.chip{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.88rem;font-weight:500;transition:.2s}
+.chip:hover{border-color:var(--gold)}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:26px}
+.card{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:.3s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card-img{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--gold-soft);cursor:pointer}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.card:hover .card-img img{transform:scale(1.06)}
+.badge{position:absolute;top:14px;left:14px;background:rgba(43,29,20,.85);color:var(--gold-2);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px;font-weight:600}
+.card-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-size:1.42rem;cursor:pointer}
+.card-body p{font-size:.86rem;color:var(--muted);margin:6px 0 14px;flex:1}
+.price{font-family:"Cormorant Garamond",serif;font-size:1.8rem;font-weight:700;color:var(--wine);line-height:1}
+.price small{font-family:Poppins,sans-serif;font-size:.7rem;color:var(--muted);font-weight:400;display:block;margin-bottom:4px;letter-spacing:.05em}
+.card-actions{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:16px}
+.card-actions .btn{padding:12px 14px;font-size:.86rem}
+.add-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;color:var(--gold);transition:.2s}
+.add-btn:hover,.add-btn.done{background:var(--gold);color:#fff}
+.add-btn svg{width:20px;height:20px}
+.empty{text-align:center;color:var(--muted);grid-column:1/-1;padding:30px}
+
+/* como pedir */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
+.step{background:#fff;border-radius:var(--radius);padding:32px 26px;border:1px solid var(--line);position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:26px;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#fff;display:grid;place-items:center;font-weight:600}
+.step h3{font-size:1.5rem;margin:6px 0 8px}
+.step p{font-size:.92rem;color:var(--muted)}
+
+/* sobre */
+.about{background:var(--ink);color:#e9dccb}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.about-img{border-radius:24px;overflow:hidden;border:6px solid #3d2a1e;aspect-ratio:4/5}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about h2{color:#fff;font-size:clamp(2.1rem,4.4vw,3.2rem)}
+.about h2 em{color:var(--gold-2)}
+.about p{margin:16px 0}
+.about-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 32px}
+.about-list div{display:flex;gap:10px;align-items:flex-start;font-size:.92rem}
+.about-list span{color:var(--gold-2);font-size:1.1rem}
+.signature{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.6rem;color:var(--gold-2)}
+
+/* faq */
+.faq{max-width:780px;margin:auto}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:4px 22px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:500;display:flex;justify-content:space-between;gap:12px;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--gold);font-size:1.4rem;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq details p{padding:0 0 18px;color:var(--muted);font-size:.93rem}
+
+/* cta final */
+.cta{text-align:center;background:linear-gradient(135deg,#f6e3c7,#f3d7d6);border-radius:28px;padding:64px 24px}
+.cta h2{font-size:clamp(2rem,4.6vw,3.2rem)}
+.cta p{margin:12px auto 28px;max-width:520px}
+
+footer{padding:44px 0 110px;text-align:center;font-size:.86rem;color:var(--muted)}
+footer img{width:150px;margin:0 auto 14px;mix-blend-mode:multiply}
+
+/* whatsapp flutuante */
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:50;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 28px rgba(37,211,102,.45);animation:pulse 2.4s infinite}
+.wa-float svg{width:32px;height:32px;color:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+/* modal e carrinho */
+.overlay{position:fixed;inset:0;background:rgba(30,18,10,.55);backdrop-filter:blur(3px);z-index:60;opacity:0;pointer-events:none;transition:.25s}
+.overlay.open{opacity:1;pointer-events:auto}
+.modal{position:fixed;z-index:70;left:50%;top:50%;width:min(940px,94vw);max-height:92vh;overflow:auto;background:#fff;border-radius:24px;transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:.3s;display:grid;grid-template-columns:1fr 1fr}
+.modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.modal-gallery{background:var(--gold-soft);position:relative;min-height:100%}
+.modal-gallery img{width:100%;height:100%;object-fit:cover;max-height:92vh}
+.thumbs{position:absolute;bottom:14px;left:14px;display:flex;gap:8px}
+.thumbs button{width:56px;height:56px;border-radius:12px;overflow:hidden;border:2px solid #fff;opacity:.7}
+.thumbs button.active{opacity:1;border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.modal-info{padding:34px 32px}
+.modal-info h3{font-size:2.1rem;margin-bottom:8px}
+.modal-info .price{font-size:2.3rem;margin:6px 0 16px}
+.modal-info p{font-size:.94rem}
+.modal-info ul{list-style:none;margin:16px 0;display:grid;gap:7px;font-size:.92rem}
+.ideal{background:var(--cream);border-radius:12px;padding:12px 14px;font-size:.87rem;margin:14px 0 20px}
+.modal-actions{display:grid;gap:10px}
+.close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:var(--shadow);display:grid;place-items:center;z-index:3;font-size:1.4rem;color:var(--ink)}
+.drawer{position:fixed;z-index:70;top:0;right:0;height:100%;width:min(440px,100vw);background:#fff;transform:translateX(100%);transition:.35s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{padding:22px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.drawer-head h3{font-size:1.8rem}
+.drawer-head .close{position:static;box-shadow:none;border:1px solid var(--line)}
+.drawer-body{flex:1;overflow:auto;padding:18px 24px}
+.ci{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci img{width:64px;height:76px;object-fit:cover;border-radius:10px}
+.ci h4{font-size:.9rem;color:var(--ink);font-weight:500;line-height:1.3}
+.ci .p{font-size:.85rem;color:var(--wine);font-weight:600}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.qty button{width:30px;height:30px;font-size:1.05rem}
+.qty span{min-width:18px;text-align:center;font-size:.88rem}
+.form{display:grid;gap:12px;margin-top:20px}
+.form h4{font-family:"Cormorant Garamond",serif;font-size:1.4rem;color:var(--ink)}
+.form label{font-size:.8rem;font-weight:500;color:var(--ink);display:grid;gap:5px}
+.form input,.form select,.form textarea{font:inherit;font-size:.9rem;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--cream);color:var(--text);width:100%}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--gold-2);border-color:transparent}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.drawer-foot{padding:18px 24px 24px;border-top:1px solid var(--line);background:var(--cream)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.total b{font-family:"Cormorant Garamond",serif;font-size:2rem;color:var(--wine)}
+.note{font-size:.75rem;color:var(--muted);margin-top:10px;text-align:center}
+.cart-empty{text-align:center;padding:50px 10px;color:var(--muted)}
+.cart-empty div{font-size:2.6rem;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:.88rem;opacity:0;transition:.3s;z-index:80;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .hero-grid,.about-grid{grid-template-columns:1fr}
+  .hero-photos{height:440px;max-width:520px;margin:auto;width:100%}
+  .occasions{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr;gap:34px}
+  .about-img{max-width:420px}
+}
+@media (max-width:820px){
+  .menu{position:fixed;top:74px;left:0;right:0;background:var(--cream);flex-direction:column;gap:0;padding:8px 0;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:.3s;z-index:-1}
+  .menu.open{transform:none}
+  .menu a{padding:14px 6%}
+  .burger{display:grid}
+  .modal{grid-template-columns:1fr;top:auto;bottom:0;left:0;width:100%;max-height:94vh;border-radius:24px 24px 0 0;transform:translateY(100%)}
+  .modal.open{transform:none}
+  .modal{display:block}
+  .modal-gallery{min-height:0}
+  .modal-gallery img{height:52vh;max-height:none}
+}
+@media (max-width:560px){
+  .section{padding:64px 0}
+  .hero{padding-top:34px}
+  .hero-photos{height:380px}
+  .hero-ctas .btn{width:100%}
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .card-body{padding:12px 12px 14px}
+  .card-body h3{font-size:1.12rem}
+  .card-body p{display:none}
+  .price{font-size:1.4rem}
+  .card-actions{grid-template-columns:1fr}
+  .card-actions .add-btn{display:none}
+  .card-actions .btn{padding:10px 8px;font-size:.78rem;gap:6px}
+  .card-actions .btn svg{width:16px;height:16px}
+  .badge{font-size:.58rem;top:8px;left:8px;padding:4px 8px}
+  .about-list{grid-template-columns:1fr}
+  .occ{padding:18px 12px}
+  .brand b{font-size:1.5rem}
+  .brand small{font-size:.5rem;letter-spacing:.14em;white-space:nowrap}
+  .brand img{width:40px;height:40px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.98 1-3.63-.24-.37a9.8 9.8 0 0 1-1.5-5.22c0-5.42 4.41-9.83 9.84-9.83a9.77 9.77 0 0 1 9.83 9.84c0 5.42-4.41 9.83-9.84 9.83zm8.37-18.2A11.76 11.76 0 0 0 12.04.13C5.5.13.18 5.45.18 11.99c0 2.09.55 4.13 1.59 5.93L.08 24l6.23-1.63a11.82 11.82 0 0 0 5.72 1.46h.01c6.54 0 11.86-5.32 11.86-11.86 0-3.17-1.23-6.15-3.48-8.39z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7zm3 0V6a3 3 0 0 1 6 0v1"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2 0 3.6 1.1 4.3 2.6h2c.7-1.5 2.3-2.6 4.3-2.6 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15M5 19l7-7"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.4 7.5 16.8l.9-5L4.8 8.3l5-.7L12 3z"/></symbol>
+</svg>
+
+<div class="topbar">🌹 Buquês feitos à mão com flores naturais · Encomende pelo WhatsApp</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="brand" aria-label="Flor d'or - início">
+      <img src="img/emblema.png" alt="">
+      <div><b>Flor d'or</b><small>Presentes que emocionam</small></div>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#buques">Buquês</a>
+      <a href="#ocasioes">Ocasiões</a>
+      <a href="#como-pedir">Como pedir</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="cart-btn" id="openCart" aria-label="Abrir meu pedido">
+        <svg><use href="#i-bag"/></svg><span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Abrir menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Floricultura artesanal</span>
+        <h1>Flores que dizem o que o <em>coração</em> sente.</h1>
+        <p class="lead">Buquês de rosas, girassóis, ursinhos e chocolates montados à mão pela Suelen, com carinho em cada detalhe. Escolha o seu e peça em poucos cliques pelo WhatsApp.</p>
+        <div class="hero-ctas">
+          <a href="#buques" class="btn btn-gold">Ver os buquês</a>
+          <a class="btn btn-wa js-wa" data-msg="Olá, Suelen! Vim pelo site da Flor d'or e quero encomendar um buquê 💐"><svg><use href="#i-wa"/></svg>Pedir no WhatsApp</a>
+        </div>
+        <div class="hero-perks">
+          <span><svg><use href="#i-leaf"/></svg>Flores naturais</span>
+          <span><svg><use href="#i-hand"/></svg>Feito à mão</span>
+          <span><svg><use href="#i-heart"/></svg>Embalagem de presente</span>
+        </div>
+      </div>
+      <div class="hero-photos reveal">
+        <figure class="hp1"><img src="img/luxo-girassois-rosas.jpg" alt="Buquê de girassóis e rosas vermelhas"></figure>
+        <figure class="hp2"><img src="img/romantico-ursinho.jpg" alt="Buquê com ursinho e rosas vermelhas"></figure>
+        <div class="hero-tag">a partir de<b>R$ 45</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ocasioes" style="padding-top:30px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Para cada momento</span>
+        <h2>Qual é a ocasião?</h2>
+        <p>Toque em uma ocasião e veja os buquês ideais para ela.</p>
+      </div>
+      <div class="occasions">
+        <button class="occ reveal" data-go="rosas"><div class="ico">💌</div><h3>Declaração de amor</h3><p>Rosas vermelhas que falam por você</p></button>
+        <button class="occ reveal" data-go="ursinho"><div class="ico">🧸</div><h3>Pedido de namoro</h3><p>Ursinho, rosas e muito carinho</p></button>
+        <button class="occ reveal" data-go="girassois"><div class="ico">🎂</div><h3>Aniversário</h3><p>Girassóis para alegrar o dia</p></button>
+        <button class="occ reveal" data-go="chocolate"><div class="ico">🍫</div><h3>Surpresa doce</h3><p>Flores com chocolates</p></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buques" style="padding-top:20px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Nossa coleção</span>
+        <h2>Escolha o buquê perfeito</h2>
+        <p>Toque na foto para ver os detalhes. Monte seu pedido e envie tudo de uma vez pelo WhatsApp.</p>
+      </div>
+      <div class="filters" id="filters">
+        <button class="chip active" data-f="todos">Todos</button>
+        <button class="chip" data-f="rosas">🌹 Rosas</button>
+        <button class="chip" data-f="girassois">🌻 Girassóis</button>
+        <button class="chip" data-f="ursinho">🧸 Com ursinho</button>
+        <button class="chip" data-f="chocolate">🍫 Com chocolate</button>
+        <button class="chip" data-f="vangogh">🎨 Coleção Van Gogh</button>
+        <button class="chip" data-f="ate100">💰 Até R$ 100</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="como-pedir" style="padding-top:20px">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Simples e rápido</span>
+        <h2>Como fazer seu pedido</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Escolha seu buquê</h3><p>Navegue pela coleção e toque em “Adicionar” nos buquês que você quer presentear.</p></div>
+        <div class="step reveal"><h3>Conte os detalhes</h3><p>Informe a data, para quem é e a mensagem do cartão. Tudo vai pronto para o WhatsApp.</p></div>
+        <div class="step reveal"><h3>Confirme com a Suelen</h3><p>A Suelen confirma disponibilidade, entrega e pagamento direto com você pelo WhatsApp.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="sobre">
+    <div class="wrap about-grid">
+      <div class="about-img reveal"><img src="img/van-gogh-luxo.jpg" alt="Buquê Van Gogh com girassóis e gérberas azuis" loading="lazy"></div>
+      <div class="reveal">
+        <span class="eyebrow">Quem faz com amor</span>
+        <h2>Olá, eu sou a <em>Suelen</em> 🌹</h2>
+        <p>A Flor d'or nasceu do meu amor por flores e pela alegria de ver alguém se emocionar ao receber um presente. Cada buquê é escolhido, montado e embalado por mim, com flores naturais e acabamento caprichado.</p>
+        <p>Do clássico buquê de rosas vermelhas à exclusiva Coleção Van Gogh, meu objetivo é transformar o seu sentimento em um presente inesquecível.</p>
+        <div class="about-list">
+          <div><span>✦</span>Flores naturais selecionadas</div>
+          <div><span>✦</span>Montagem artesanal</div>
+          <div><span>✦</span>Embalagens premium</div>
+          <div><span>✦</span>Atendimento pessoal no WhatsApp</div>
+        </div>
+        <p class="signature">Com carinho, Suelen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="duvidas">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Dúvidas frequentes</span>
+        <h2>Tudo o que você precisa saber</h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary>Como faço para encomendar?</summary><p>Escolha o buquê, toque em “Pedir” ou adicione ao seu pedido e envie pelo WhatsApp. A Suelen responde para confirmar todos os detalhes.</p></details>
+        <details><summary>Vocês fazem entrega?</summary><p>Sim! Informe o endereço ou bairro no pedido e a Suelen confirma a disponibilidade e a taxa de entrega pelo WhatsApp. Também é possível combinar a retirada.</p></details>
+        <details><summary>Com quanto tempo de antecedência devo pedir?</summary><p>Quanto antes, melhor, principalmente em datas especiais como Dia dos Namorados e Dia das Mães. Chame no WhatsApp para confirmar a disponibilidade para a sua data.</p></details>
+        <details><summary>Posso colocar um cartão com mensagem?</summary><p>Pode sim! Escreva a mensagem no campo “Mensagem do cartão” na hora de enviar o seu pedido.</p></details>
+        <details><summary>Posso personalizar o buquê?</summary><p>Claro! Cores da embalagem, quantidade de flores e adicionais como chocolates ou ursinho podem ser combinados com a Suelen pelo WhatsApp.</p></details>
+        <details><summary>As flores são naturais?</summary><p>Sim, todos os buquês são feitos com flores naturais. Por isso, a disponibilidade de algumas flores pode variar e a Suelen sempre confirma antes.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:10px">
+    <div class="wrap">
+      <div class="cta reveal">
+        <span class="eyebrow">Surpreenda hoje</span>
+        <h2>Tem alguém especial esperando por flores 💐</h2>
+        <p>Fale agora com a Suelen e garanta o buquê perfeito para a sua data.</p>
+        <a class="btn btn-wa js-wa" data-msg="Olá, Suelen! Vim pelo site da Flor d'or e quero encomendar um buquê 💐"><svg><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="img/logo.png" alt="Flor d'or - Presentes que emocionam">
+  <p>WhatsApp: <a class="js-wa" data-msg="Olá, Suelen! Vim pelo site da Flor d'or 🌹" style="color:var(--wine);font-weight:600">(41) 98481-5277</a></p>
+  <p style="margin-top:6px">© <span id="year"></span> Flor d'or · Presentes que emocionam</p>
+</footer>
+
+<a class="wa-float js-wa" data-msg="Olá, Suelen! Vim pelo site da Flor d'or e quero encomendar um buquê 💐" aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <button class="close" data-close aria-label="Fechar">×</button>
+  <div class="modal-gallery"><img id="mImg" alt=""><div class="thumbs" id="mThumbs"></div></div>
+  <div class="modal-info">
+    <span class="eyebrow" id="mTag"></span>
+    <h3 id="mTitle"></h3>
+    <div class="price" id="mPrice"></div>
+    <p id="mDesc"></p>
+    <ul id="mList"></ul>
+    <div class="ideal" id="mIdeal"></div>
+    <div class="modal-actions">
+      <a class="btn btn-wa" id="mWa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Pedir este buquê no WhatsApp</a>
+      <button class="btn btn-outline" id="mAdd">Adicionar ao meu pedido</button>
+    </div>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer" aria-label="Meu pedido">
+  <div class="drawer-head"><h3>Meu pedido</h3><button class="close" data-close aria-label="Fechar">×</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot">
+    <div class="total"><span>Total dos buquês</span><b id="cartTotal">R$ 0,00</b></div>
+    <button class="btn btn-wa" style="width:100%" id="sendOrder"><svg><use href="#i-wa"/></svg>Enviar pedido no WhatsApp</button>
+    <p class="note">A entrega e a forma de pagamento são confirmadas pela Suelen no WhatsApp.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const WHATSAPP = "5541984815277";
+const waLink = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+const BUQUES = [
+  { id:"elegance-red", nome:"Buquê Elegance Red", preco:170, tags:["rosas"], selo:"Sofisticado", fotos:["elegance-red"],
+    resumo:"Rosas vermelhas, eucalipto e embalagem transparente premium.",
+    desc:"Um buquê sofisticado e apaixonante, perfeito para transformar qualquer ocasião em um momento inesquecível. Combina elegância, romantismo e delicadeza, com um laço de cetim vermelho como toque final.",
+    itens:["🌹 Rosas vermelhas selecionadas","🌿 Folhagens de eucalipto","✨ Embalagem transparente sofisticada","❤️ Laço de cetim vermelho"],
+    ideal:"aniversários, declarações de amor, pedidos de namoro e comemorações especiais." },
+  { id:"encanto-de-amor", nome:"Buquê Encanto de Amor", preco:140, tags:["rosas","ursinho"], selo:"Com ursinho", fotos:["encanto-de-amor"],
+    resumo:"4 rosas vermelhas, mosquitinho e ursinho de pelúcia.",
+    desc:"Um presente encantador para emocionar e surpreender! Rosas vermelhas, mosquitinho e folhagens naturais, acompanhados de um ursinho de pelúcia superfofo, em embalagem preta sofisticada com laço de cetim vermelho.",
+    itens:["🌹 4 rosas vermelhas","🤍 Flores de mosquitinho","🌿 Folhagens verdes","🧸 1 ursinho de pelúcia","🎀 Embalagem premium preta com laço vermelho"],
+    ideal:"aniversários, Dia dos Namorados, pedidos de namoro e surpresas românticas." },
+  { id:"paixao-docura", nome:"Buquê Paixão & Doçura", preco:100, tags:["rosas","chocolate"], selo:"Com chocolate", fotos:["paixao-docura"],
+    resumo:"Rosas vermelhas com 4 chocolates Sonho de Valsa.",
+    desc:"A combinação perfeita de flores e chocolates! Rosas vermelhas, mosquitinho e folhagens verdes em papel kraft com acabamento transparente e laço de cetim vermelho. Flores para encantar e chocolates para adoçar.",
+    itens:["🌹 Rosas vermelhas","🤍 Flores de mosquitinho","🌿 Folhagens naturais","🍫 4 chocolates Sonho de Valsa","🎀 Embalagem especial com laço de cetim"],
+    ideal:"aniversários, declarações de amor, pedidos de namoro e surpresas especiais." },
+  { id:"black-gold", nome:"Buquê Elegância Black & Gold", preco:45, tags:["rosas"], selo:"Mais acessível", fotos:["black-gold"],
+    resumo:"2 rosas vermelhas em papel preto com dourado.",
+    desc:"Um arranjo sofisticado e cheio de romantismo, com 2 rosas vermelhas, mosquitinho e folhagens verdes, embalado em papel preto com acabamento dourado e laço de cetim dourado.",
+    itens:["🌹 2 rosas vermelhas","🤍 Flores de mosquitinho","🌿 Folhagens verdes naturais","✨ Papel preto com acabamento dourado","🎀 Laço de cetim dourado"],
+    ideal:"aniversários, pedidos românticos, declarações de amor e ocasiões especiais." },
+  { id:"classico-4-rosas", nome:"Buquê Clássico de 4 Rosas", preco:80, tags:["rosas"], selo:"Clássico", fotos:["classico-4-rosas","classico-4-rosas-2"],
+    resumo:"4 rosas vermelhas com mosquitinho em tons creme e nude.",
+    desc:"Um presente elegante e romântico, perfeito para demonstrar amor, carinho e admiração. Um clássico que nunca sai de moda, feito para transformar sentimentos em flores.",
+    itens:["🌹 4 rosas vermelhas naturais","🤍 Mosquitinho branco","🌿 Folhagens verdes decorativas","🎀 Embalagem em tons de creme e nude","❤️ Laço de cetim vermelho"],
+    ideal:"aniversários, pedidos de namoro, declarações de amor e datas especiais." },
+  { id:"romantico-ursinho", nome:"Buquê Romântico com Ursinho", preco:100, tags:["rosas","ursinho"], selo:"Com ursinho", fotos:["romantico-ursinho","romantico-ursinho-2"],
+    resumo:"3 rosas vermelhas, ursinho de pelúcia e mosquitinho.",
+    desc:"Uma combinação irresistível de romantismo, delicadeza e carinho. Um buquê encantador que une a beleza das rosas vermelhas à fofura do ursinho.",
+    itens:["🌹 3 rosas vermelhas naturais","🧸 Ursinho de pelúcia superfofo","🤍 Mosquitinho branco","🌿 Folhagens naturais","🎀 Embalagem bege com laço vermelho"],
+    ideal:"aniversários, Dia dos Namorados, pedidos de namoro e declarações de amor." },
+  { id:"paixao-e-encanto", nome:"Buquê Paixão e Encanto", preco:90, tags:["rosas","girassois"], fotos:["paixao-e-encanto"],
+    resumo:"3 rosas vermelhas e 1 girassol com eucalipto.",
+    desc:"Uma combinação perfeita de romantismo e alegria, que une a paixão das rosas à energia positiva do girassol, em embalagem transparente com laço de cetim vermelho.",
+    itens:["🌹 3 rosas vermelhas naturais","🌻 1 girassol natural","🤍 Mosquitinho branco","🌿 Folhagens verdes e eucalipto","✨ Embalagem transparente","🎀 Laço de cetim vermelho"],
+    ideal:"declarações de amor, aniversários, pedidos especiais e surpresas." },
+  { id:"encanto-rosas-girassol", nome:"Buquê Encanto Rosas e Girassol", preco:140, tags:["rosas","girassois"], fotos:["encanto-rosas-girassol"],
+    resumo:"4 rosas vermelhas e 1 girassol em embalagem kraft.",
+    desc:"A paixão das rosas vermelhas com a alegria e a energia do girassol. Uma combinação que representa amor, paixão, alegria e carinho em cada detalhe.",
+    itens:["🌹 4 rosas vermelhas naturais","🌻 1 girassol natural","🤍 Mosquitinho branco","🌿 Folhagens verdes naturais","🤎 Embalagem kraft elegante","🎀 Laço de cetim vermelho"],
+    ideal:"declarações de amor, aniversários, Dia dos Namorados e surpresas inesquecíveis." },
+  { id:"girassois-ferrero", nome:"Buquê Girassóis com Ferrero Rocher", preco:120, tags:["girassois","chocolate"], selo:"Com chocolate", fotos:["girassois-ferrero"],
+    resumo:"Girassóis e chocolates Ferrero Rocher em embalagem rosa.",
+    desc:"Um presente encantador que une a beleza radiante dos girassóis à sofisticação dos chocolates Ferrero Rocher. Charme, carinho e sabor em um só buquê.",
+    itens:["🌻 Girassóis naturais","🤍 Mosquitinho branco","🌿 Folhagens verdes naturais","🍫 Chocolates Ferrero Rocher","🌸 Embalagem rosa com estampa romântica","🎀 Laço branco"],
+    ideal:"aniversários, declarações de amor, surpresas românticas e momentos especiais." },
+  { id:"girassol-lacta", nome:"Buquê Girassol com Chocolate Lacta", preco:70, tags:["girassois","chocolate"], selo:"Com chocolate", fotos:["girassol-lacta"],
+    resumo:"Girassol, mosquitinho e chocolate Lacta em azul e dourado.",
+    desc:"A beleza do girassol com a doçura do chocolate, em embalagem premium azul-marinho e azul-claro com laços dourados. Um presente cheio de charme e personalidade.",
+    itens:["🌻 Girassol natural","🤍 Mosquitinho branco","🌿 Folhagens verdes naturais","🍫 Chocolate Lacta","💙 Embalagem azul-marinho e azul-claro","🎀 Laços dourados"],
+    ideal:"aniversários, declarações de amor, surpresas românticas e demonstrações de carinho." },
+  { id:"van-gogh", nome:"Buquê Van Gogh", preco:70, tags:["girassois","vangogh"], selo:"Exclusivo", fotos:["van-gogh"],
+    resumo:"Girassol com mosquitinho azul, inspirado em A Noite Estrelada.",
+    desc:"Arte, delicadeza e sofisticação! O girassol radiante com mosquitinho em tons de azul, em uma composição moderna com detalhe inspirado na famosa obra A Noite Estrelada, de Van Gogh.",
+    itens:["🌻 Girassol natural","💙 Mosquitinho azul e branco","🌿 Folhagens verdes naturais","💙 Embalagem azul-marinho e azul-claro","🎨 Cartão inspirado em A Noite Estrelada","✨ Laço dourado"],
+    ideal:"aniversários, presentes criativos, agradecimentos e surpresas especiais." },
+  { id:"van-gogh-encanto", nome:"Buquê Van Gogh Encanto", preco:130, tags:["girassois","vangogh"], selo:"Exclusivo", fotos:["van-gogh-encanto"],
+    resumo:"Girassóis e gérberas azuis com mosquitinho azul.",
+    desc:"Um buquê que transforma flores em obra de arte! O contraste vibrante dos girassóis com as gérberas azuis e o mosquitinho cria uma composição encantadora e sofisticada.",
+    itens:["🌻 Girassóis amarelos","💙 Gérberas azuis","🤍 Mosquitinho branco e azul","🌿 Folhagens verdes naturais","🎨 Cartão inspirado em A Noite Estrelada","🎀 Laço dourado"],
+    ideal:"aniversários, declarações de amor, presentes criativos e ocasiões especiais." },
+  { id:"van-gogh-luxo", nome:"Buquê Van Gogh Luxo", preco:150, tags:["girassois","vangogh"], selo:"Exclusivo", fotos:["van-gogh-luxo"],
+    resumo:"Girassóis e gérberas azuis com detalhes dourados.",
+    desc:"Uma verdadeira obra de arte em forma de flores, inspirada na beleza marcante de A Noite Estrelada, com embalagem sofisticada e detalhes dourados.",
+    itens:["🌻 Girassóis radiantes","💙 Gérberas azuis","🤍 Flores mosquitinho","🌿 Folhagens verdes naturais","💙 Embalagem azul-marinho","✨ Detalhes dourados e papel decorativo"],
+    ideal:"aniversários, declarações de amor, presentes criativos e ocasiões especiais." },
+  { id:"luxo-girassois-rosas", nome:"Buquê Luxo Girassóis e Rosas", preco:175, tags:["girassois","rosas"], selo:"Luxo", fotos:["luxo-girassois-rosas"],
+    resumo:"4 girassóis e 4 rosas vermelhas em embalagem branca e dourada.",
+    desc:"Alegria, amor e elegância em cada detalhe! Um buquê encantador com girassóis e rosas vermelhas, em embalagem premium branca com detalhes dourados e laço sofisticado.",
+    itens:["🌻 4 girassóis","🌹 4 rosas vermelhas selecionadas","🤍 Mosquitinho branco","🌿 Folhagens naturais","✨ Embalagem branca com detalhes dourados"],
+    ideal:"aniversários, declarações de amor, surpresas românticas e momentos inesquecíveis." },
+  { id:"girassois-astromelias", nome:"Buquê Luxo Girassóis e Astromélias", preco:150, tags:["girassois"], selo:"Luxo", fotos:["girassois-astromelias"],
+    resumo:"Girassóis vibrantes com astromélias laranja.",
+    desc:"Um arranjo exuberante, cheio de vida e elegância. A combinação perfeita de alegria, carinho e sofisticação.",
+    itens:["🌻 Girassóis vibrantes","🧡 Astromélias em tons de laranja","🤍 Mosquitinho","🌿 Folhagens verdes naturais","🎀 Embalagem branca com detalhes dourados"],
+    ideal:"aniversários, agradecimentos, declarações de carinho e surpresas especiais." },
+  { id:"girassois-mosquitinho", nome:"Buquê Luxo Girassóis com Mosquitinho", preco:100, tags:["girassois"], fotos:["girassois-mosquitinho"],
+    resumo:"Girassóis selecionados com mosquitinho e laço dourado.",
+    desc:"Um buquê exuberante, cheio de vida e delicadeza, perfeito para iluminar o dia de alguém especial. Transmite alegria, carinho e boas energias em cada detalhe.",
+    itens:["🌻 Girassóis selecionados","🤍 Mosquitinho","🌿 Folhagens verdes naturais","✨ Embalagem branca com detalhes dourados","🎀 Laço dourado"],
+    ideal:"aniversários, agradecimentos, homenagens e surpresas especiais." },
+  { id:"encanto-girassois-rosas", nome:"Buquê Encanto Girassóis e Rosas", preco:115, tags:["girassois","rosas"], fotos:["encanto-girassois-rosas"],
+    resumo:"Girassóis e rosas vermelhas em embalagem dourada.",
+    desc:"Uma combinação apaixonante de cores, elegância e delicadeza. O contraste do dourado com o vermelho e o amarelo torna este buquê um presente marcante.",
+    itens:["🌻 Girassóis radiantes","🌹 Rosas vermelhas selecionadas","🤍 Mosquitinho","🌿 Folhagens verdes naturais","✨ Embalagem dourada com laço vermelho de cetim"],
+    ideal:"aniversários, declarações de amor, pedidos especiais e comemorações." },
+];
+
+const $ = s => document.querySelector(s);
+const img = n => `img/${n}.jpg`;
+const orderMsg = b => `Olá, Suelen! Vim pelo site da Flor d'or e quero encomendar o *${b.nome}* (${brl(b.preco)}) 💐\nPode me ajudar?`;
+
+document.querySelectorAll(".js-wa").forEach(a => { a.href = waLink(a.dataset.msg); a.target = "_blank"; a.rel = "noopener"; });
+$("#year").textContent = new Date().getFullYear();
+
+/* catálogo */
+let filtro = "todos";
+function render() {
+  const lista = BUQUES.filter(b => filtro === "todos" || (filtro === "ate100" ? b.preco <= 100 : b.tags.includes(filtro)));
+  $("#grid").innerHTML = lista.length ? lista.map(b => `
+    <article class="card">
+      <div class="card-img" data-open="${b.id}">
+        <img src="${img(b.fotos[0])}" alt="${b.nome}" loading="lazy">
+        ${b.selo ? `<span class="badge">${b.selo}</span>` : ""}
+      </div>
+      <div class="card-body">
+        <h3 data-open="${b.id}">${b.nome}</h3>
+        <p>${b.resumo}</p>
+        <div class="price"><small>por</small>${brl(b.preco)}</div>
+        <div class="card-actions">
+          <a class="btn btn-wa" href="${waLink(orderMsg(b))}" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Pedir</a>
+          <button class="add-btn" data-add="${b.id}" aria-label="Adicionar ${b.nome} ao pedido"><svg><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+    </article>`).join("") : `<p class="empty">Nenhum buquê nesta categoria.</p>`;
+}
+render();
+function setFilter(f) {
+  filtro = f;
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.f === f));
+  render();
+}
+$("#filters").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) setFilter(c.dataset.f); });
+document.querySelectorAll("[data-go]").forEach(o => o.addEventListener("click", () => {
+  setFilter(o.dataset.go); $("#buques").scrollIntoView({ behavior: "smooth" });
+}));
+$("#grid").addEventListener("click", e => {
+  const add = e.target.closest("[data-add]"); if (add) { addToCart(add.dataset.add, add); return; }
+  const op = e.target.closest("[data-open]"); if (op) openModal(op.dataset.open);
+});
+
+/* modal */
+const overlay = $("#overlay"), modal = $("#modal"), drawer = $("#drawer");
+let atual = null;
+function openModal(id) {
+  const b = BUQUES.find(x => x.id === id); atual = b;
+  $("#mImg").src = img(b.fotos[0]); $("#mImg").alt = b.nome;
+  $("#mThumbs").innerHTML = b.fotos.length > 1 ? b.fotos.map((f, i) => `<button class="${i ? "" : "active"}" data-f="${f}"><img src="${img(f)}" alt=""></button>`).join("") : "";
+  $("#mTag").textContent = b.selo || "Flor d'or";
+  $("#mTitle").textContent = b.nome;
+  $("#mPrice").textContent = brl(b.preco);
+  $("#mDesc").textContent = b.desc;
+  $("#mList").innerHTML = b.itens.map(i => `<li>${i}</li>`).join("");
+  $("#mIdeal").innerHTML = `🎁 <b>Ideal para:</b> ${b.ideal}`;
+  $("#mWa").href = waLink(orderMsg(b));
+  modal.classList.add("open"); overlay.classList.add("open"); document.body.style.overflow = "hidden";
+}
+$("#mThumbs").addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  $("#mImg").src = img(t.dataset.f);
+  document.querySelectorAll("#mThumbs button").forEach(x => x.classList.toggle("active", x === t));
+});
+$("#mAdd").addEventListener("click", () => { addToCart(atual.id); closeAll(); setTimeout(openCart, 250); });
+function closeAll() { modal.classList.remove("open"); drawer.classList.remove("open"); overlay.classList.remove("open"); document.body.style.overflow = ""; }
+overlay.addEventListener("click", closeAll);
+document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", closeAll));
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
+
+/* pedido */
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("flordor-pedido")) || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem("flordor-pedido", JSON.stringify(cart)); } catch (e) {} };
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("show"), 2200); }
+function addToCart(id, btn) {
+  cart[id] = (cart[id] || 0) + 1; save(); updateCart();
+  toast("💐 Adicionado ao seu pedido!");
+  if (btn) { btn.classList.add("done"); btn.innerHTML = '<svg><use href="#i-check"/></svg>'; setTimeout(() => { btn.classList.remove("done"); btn.innerHTML = '<svg><use href="#i-plus"/></svg>'; }, 1400); }
+}
+function updateCart() {
+  const ids = Object.keys(cart).filter(id => cart[id] > 0);
+  const n = ids.reduce((s, id) => s + cart[id], 0);
+  const total = ids.reduce((s, id) => s + cart[id] * BUQUES.find(b => b.id === id).preco, 0);
+  $("#cartCount").textContent = n; $("#cartCount").classList.toggle("show", n > 0);
+  $("#cartTotal").textContent = brl(total);
+  $("#drawerFoot").style.display = n ? "" : "none";
+  if (!n) { $("#drawerBody").innerHTML = `<div class="cart-empty"><div>💐</div>Seu pedido está vazio.<br>Escolha um buquê na coleção!</div>`; return; }
+  const keep = readForm();
+  $("#drawerBody").innerHTML = ids.map(id => { const b = BUQUES.find(x => x.id === id); return `
+    <div class="ci"><img src="${img(b.fotos[0])}" alt="">
+      <div><h4>${b.nome}</h4><div class="p">${brl(b.preco)}</div></div>
+      <div class="qty"><button data-q="-1" data-id="${id}" aria-label="Diminuir">−</button><span>${cart[id]}</span><button data-q="1" data-id="${id}" aria-label="Aumentar">+</button></div>
+    </div>`; }).join("") + `
+    <form class="form" id="orderForm" onsubmit="return false">
+      <h4>Detalhes da entrega</h4>
+      <label>Seu nome *<input name="nome" required placeholder="Como podemos te chamar?"></label>
+      <label>Para quem é o presente?<input name="para" placeholder="Nome de quem vai receber"></label>
+      <div class="row2">
+        <label>Data *<input type="date" name="data" required></label>
+        <label>Período<select name="periodo"><option>Manhã</option><option>Tarde</option><option>Noite</option></select></label>
+      </div>
+      <label>Entrega ou retirada?<select name="tipo"><option>Entrega</option><option>Retirada</option></select></label>
+      <label>Bairro / cidade da entrega<input name="local" placeholder="Ex.: Centro, Curitiba"></label>
+      <label>Mensagem do cartão<textarea name="cartao" rows="3" placeholder="Escreva sua mensagem com carinho 💌"></textarea></label>
+    </form>`;
+  const f = $("#orderForm"); Object.entries(keep).forEach(([k, v]) => { if (f.elements[k]) f.elements[k].value = v; });
+  const d = f.elements.data; d.min = new Date().toISOString().slice(0, 10);
+}
+function readForm() { const f = $("#orderForm"); return f ? Object.fromEntries(new FormData(f)) : {}; }
+$("#drawerBody").addEventListener("click", e => {
+  const q = e.target.closest("[data-q]"); if (!q) return;
+  cart[q.dataset.id] = Math.max(0, cart[q.dataset.id] + Number(q.dataset.q));
+  if (!cart[q.dataset.id]) delete cart[q.dataset.id];
+  save(); updateCart();
+});
+function openCart() { drawer.classList.add("open"); overlay.classList.add("open"); document.body.style.overflow = "hidden"; }
+$("#openCart").addEventListener("click", openCart);
+$("#sendOrder").addEventListener("click", () => {
+  const f = $("#orderForm"); if (!f.reportValidity()) return;
+  const d = readForm();
+  const ids = Object.keys(cart);
+  const total = ids.reduce((s, id) => s + cart[id] * BUQUES.find(b => b.id === id).preco, 0);
+  const data = d.data ? d.data.split("-").reverse().join("/") : "";
+  let msg = `Olá, Suelen! Vim pelo site da Flor d'or e quero fazer este pedido 💐\n\n`;
+  ids.forEach(id => { const b = BUQUES.find(x => x.id === id); msg += `• ${cart[id]}x ${b.nome}: ${brl(b.preco * cart[id])}\n`; });
+  msg += `\n*Total dos buquês:* ${brl(total)}\n\n*Nome:* ${d.nome}\n`;
+  if (d.para) msg += `*Para:* ${d.para}\n`;
+  msg += `*Data:* ${data} (${d.periodo})\n*${d.tipo}*${d.local ? `: ${d.local}` : ""}\n`;
+  if (d.cartao) msg += `*Mensagem do cartão:* ${d.cartao}\n`;
+  msg += `\nPode confirmar a disponibilidade e a entrega?`;
+  window.open(waLink(msg), "_blank");
+});
+updateCart();
+
+/* menu e animações */
+$("#burger").addEventListener("click", () => $("#menu").classList.toggle("open"));
+document.querySelectorAll("#menu a").forEach(a => a.addEventListener("click", () => $("#menu").classList.remove("open")));
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
